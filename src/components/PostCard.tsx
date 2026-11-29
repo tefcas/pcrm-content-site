@@ -21,12 +21,12 @@ export default function PostCard({ post }: { post: ContentMeta }) {
         ) : (
           <div className="h-full w-full bg-[linear-gradient(135deg,var(--brand-bg-card),var(--brand-bg)_55%,var(--brand-accent-dark))]" />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-canvas/75 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-canvas/30 via-transparent to-transparent" />
       </div>
       <div className="p-5">
         <div className="flex items-center gap-3 text-xs text-ink-muted">
           <time>{post.date}</time>
-          {post.tags[0] && <span className="text-accent-light">{post.tags[0]}</span>}
+          {post.tags[0] && <span className="text-accent">{post.tags[0]}</span>}
         </div>
         <h3 className="mt-2 font-display text-xl font-bold text-ink group-hover:text-primary">{post.title}</h3>
         <p className="mt-2 text-sm leading-relaxed text-ink-sub">{post.description}</p>

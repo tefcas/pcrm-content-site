@@ -23,7 +23,7 @@ export default function ReportCard({ report }: { report: ContentMeta }) {
         ) : (
           <MiniBars />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-canvas/80 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-canvas/30 via-transparent to-transparent" />
       </div>
       <div className="p-6">
         <div className="flex items-center gap-3 text-xs">
@@ -41,16 +41,16 @@ export default function ReportCard({ report }: { report: ContentMeta }) {
             </span>
           ))}
         </div>
-        <MiniBars className="mt-5 h-12" />
       </div>
     </Link>
   );
 }
 
 function getReportMetrics(report: ContentMeta): string[] {
-  if (report.slug.includes("awareness")) return ["인지도 34%", "상기도 9%", "선호 적합"];
-  if (report.period?.includes("Q2")) return ["자사몰 52%", "+6%p", "재고 점검"];
-  return [report.period ?? "기간", report.tags[0] ?? "요약", report.dashboardUrl ? "대시보드" : "리포트"];
+  // 리포트별 하드코딩 수치를 두지 않습니다. frontmatter(period·tags·dashboardUrl)에서만 요약 칩을 만듭니다.
+  // period 와 태그가 같은 값일 수 있어 중복을 제거합니다(칩 key 는 값이라 중복되면 React 경고).
+  const chips = [report.period ?? "기간", ...report.tags, report.dashboardUrl ? "대시보드" : "리포트"];
+  return [...new Set(chips)].slice(0, 3);
 }
 
 function MiniBars({ className = "h-full" }: { className?: string }) {

@@ -13,10 +13,11 @@ export interface SiteConfig {
 
 export const siteConfig: SiteConfig = {
   company: {
-    name: "MAGMA",
-    tagline: "유행은 지나가도, 기본은 남습니다",
+    name: "TEFCAS",
+    // 슬로건은 가안입니다(company/05-네이밍-브랜드보이스 6장 1번 후보 A). 대표 확정 후 교체합니다.
+    tagline: "광고 유입을 고객 관계로",
     description:
-      "과장보다 단정함을, 유행보다 오래 입을 옷을. 3040 남성을 위해 시간이 지나도 유효한 기본을 만듭니다.",
+      "TEFCAS는 퍼포먼스CRM으로 광고 유입을 잠재고객 확보, 고객 육성, 구매와 재구매로 연결합니다. 업종과 사업 구조에 맞는 지표로 결과를 확인합니다.",
   },
   links: {
     github: "https://github.com/dandacompany",
@@ -33,6 +34,6 @@ export const siteConfig: SiteConfig = {
     // 홈 배경이 영상으로 바뀝니다 (HeroMedia.tsx 컴포넌트는 손대지 않습니다).
     // null 로 두면 poster 이미지로 완전히 동작합니다.
     video: null,
-    poster: "/images/magma-hero-poster.png",
+    poster: "/images/tefcas-hero-poster.png",
   },
 };

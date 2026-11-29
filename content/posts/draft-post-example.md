@@ -1,9 +1,9 @@
 ---
-title: "다음 시즌 예고 (작성 중)"
+title: "리드 마그넷 점검 체크리스트 (작성 중)"
 description: "draft 상태라 목록에 나타나지 않는 예시 글입니다."
-date: 2026-07-08
+date: 2026-11-20
 tags: [예시]
-thumbnail: /images/magma-journal-collection.png
+thumbnail: /images/tefcas-post-onsite.png
 draft: true
 ---
 
