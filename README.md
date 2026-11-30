@@ -25,6 +25,7 @@ MAGMA(패션 브랜드) 스타터를 바탕으로, 문구·콘텐츠·디자인 
 | 데이터 자료 생성 | 실적 리포트를 만들고 실적 페이지에 노출 | `content/reports/*.md`, `collection: "reports"` |
 | 히어로 영상 삽입 | 첫 화면 배경을 직접 만든 영상으로 교체 | `src/components/HeroMedia.tsx`, `public/hero.mp4` |
 | 대시보드 임베드 | 실적 리포트에 BI 대시보드 연결 | `dashboardUrl` frontmatter |
+| 뉴스레터 구독 | 홈 하단 구독 폼을 내 구글 시트에 연결 | `site.config.ts` `newsletter`, `scripts/newsletter-apps-script.gs` |
 
 ## 준비물
 
@@ -148,6 +149,31 @@ Vercel 배포 환경에서는 `GITHUB_TOKEN`과 `GITHUB_REPO`가 설정되어 �
 섹션 6.5에서는 직접 만든 영상을 `public/hero.mp4`에 두고
 `src/components/HeroMedia.tsx`의 TODO 슬롯을 영상 태그로 교체합니다.
 
+## 뉴스레터 구독 슬롯
+
+홈 하단에 이메일 구독 폼을 켜는 실습입니다. 기본값은 꺼져 있습니다(`site.config.ts` → `newsletter.enabled: false`).
+폼은 `POST /api/newsletter`로 보내고, 서버가 검증한 뒤 아래 위치에 저장합니다.
+
+| 환경 | 저장 위치 |
+| --- | --- |
+| 로컬 dev, 웹훅 미설정 | `.data/newsletter-subscribers.jsonl` (gitignore — 커밋하지 않습니다) |
+| 웹훅 설정 (로컬·배포) | 내 구글 시트 (Apps Script 웹앱) |
+| 배포, 웹훅 미설정 | 503 「구독 연동이 아직 설정되지 않았습니다」 |
+
+구글 시트 연결 순서:
+
+1. 구글 시트를 새로 만들고 **확장 프로그램 → Apps Script**를 엽니다.
+2. `scripts/newsletter-apps-script.gs` 내용을 전부 붙여 넣고 저장합니다.
+3. **프로젝트 설정 → 스크립트 속성**에 `NEWSLETTER_SECRET`을 추가합니다. 값은 `openssl rand -hex 32`로 만듭니다.
+4. **배포 → 새 배포 → 웹 앱**을 고르고, 실행 사용자 「나」, 액세스 권한 「모든 사용자」로 배포한 뒤 `/exec`로 끝나는 URL을 복사합니다.
+5. Vercel 환경변수에 `NEWSLETTER_WEBHOOK_URL`(4번 URL)과 `NEWSLETTER_WEBHOOK_SECRET`(3번 값)을 넣습니다. 로컬에서 시트 연동을 시험하려면 `.env.local`에 같은 두 줄을 넣습니다.
+6. `site.config.ts`에서 `newsletter.enabled`를 `true`로 바꾸고 배포합니다.
+7. 테스트용 주소로 구독해 시트의 `subscribers` 탭에 행이 생기는지 확인합니다. 같은 주소를 다시 넣으면 행이 늘지 않아야 합니다.
+
+- 신규와 중복 모두 같은 성공 문구를 보여 줍니다(가입 여부를 드러내지 않기 위해서).
+- 두 환경변수는 서버 전용입니다. `NEXT_PUBLIC_`을 붙이지 않습니다.
+- 동의 문구는 가안입니다. 문구를 바꾸면 `src/lib/newsletter.ts`의 `CONSENT_VERSION`도 올립니다.
+
 ## Vercel 배포
 
 1. 내 GitHub 계정의 저장소를 Vercel에서 Import 합니다.
@@ -156,6 +182,7 @@ Vercel 배포 환경에서는 `GITHUB_TOKEN`과 `GITHUB_REPO`가 설정되어 �
    - `GITHUB_TOKEN` — fine-grained PAT (이 저장소 한정, Contents: Read and write)
    - `GITHUB_REPO` — `본인계정/본인저장소`
 3. 필요할 때만 `NEXT_PUBLIC_DASHBOARD_HOST_ALLOWLIST`에 허용할 대시보드 호스트를 쉼표로 적습니다.
+   뉴스레터 슬롯을 켤 때만 `NEWSLETTER_WEBHOOK_URL`, `NEWSLETTER_WEBHOOK_SECRET`을 추가합니다(「뉴스레터 구독 슬롯」 참고).
 4. Deploy를 누릅니다.
 
 중요: 수강생 배포에서는 `GITHUB_REPO`를 `dandacompany/magma-content-site`로 두지 않습니다.
@@ -171,4 +198,6 @@ Vercel 배포 환경에서는 `GITHUB_TOKEN`과 `GITHUB_REPO`가 설정되어 �
 | 리포트 대시보드가 안 보임 | `dashboardUrl`이 http(s) URL인지, allowlist에 막히지 않았는지 |
 | 발행 API 401 | Authorization 헤더와 `PUBLISH_API_KEY`가 같은지 |
 | 발행 API 500 (배포) | `GITHUB_TOKEN`·`GITHUB_REPO`가 Vercel에 설정됐는지 |
+| 구독 503 (배포) | `NEWSLETTER_WEBHOOK_URL`·`NEWSLETTER_WEBHOOK_SECRET`이 Vercel에 설정됐는지 |
+| 구독 502 | 시트 스크립트 속성 `NEWSLETTER_SECRET`이 같은 값인지, 웹앱 액세스 권한이 「모든 사용자」인지, 코드 수정 후 새 버전으로 다시 배포했는지 |
 | Google Fonts 오류 | 이 스타터는 외부 폰트 다운로드를 쓰지 않습니다. 이전 빌드 캐시가 의심되면 `.next`를 지우고 다시 빌드하세요. |

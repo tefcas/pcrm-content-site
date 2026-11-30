@@ -26,6 +26,7 @@ TEFCAS(퍼포먼스CRM)의 회사소개·콘텐츠 사이트입니다. MAGMA(패
 | 히어로 영상 | 홈 첫 화면 배경 영상을 삽입 | `public/hero.mp4` + `site.config.ts` 의 `hero.video` (컴포넌트 수정 불필요) |
 | 대시보드 임베드 | 리포트에 BI 대시보드를 연결 | `dashboardUrl` frontmatter, `DashboardEmbed` |
 | CTA/SNS | 외부 행동 유도 링크 활성화 | `site.config.ts`, `CtaSlot` |
+| 뉴스레터 구독 | 홈 하단 구독 폼을 구글 시트 웹훅에 연결 | `site.config.ts` `newsletter`, `NEWSLETTER_WEBHOOK_URL`·`NEWSLETTER_WEBHOOK_SECRET`, `scripts/newsletter-apps-script.gs` |
 
 ## 수정 지점 지도
 
@@ -63,6 +64,8 @@ TEFCAS(퍼포먼스CRM)의 회사소개·콘텐츠 사이트입니다. MAGMA(패
 - `GITHUB_TOKEN`: fine-grained PAT, 대상 repo Contents read/write
 - `GITHUB_REPO`: 반드시 수강생 본인 `계정/저장소`
 - `NEXT_PUBLIC_DASHBOARD_HOST_ALLOWLIST`: 선택, iframe 허용 호스트 제한
+- `NEWSLETTER_WEBHOOK_URL`: 선택, 뉴스레터 구독을 받을 Apps Script 웹앱 `/exec` URL. 없으면 dev는 `.data/`에 저장, 배포는 503
+- `NEWSLETTER_WEBHOOK_SECRET`: 선택, Apps Script 스크립트 속성 `NEWSLETTER_SECRET`과 같은 값 (서버 전용, `NEXT_PUBLIC_` 금지)
 
 ## 명령
 
@@ -72,6 +75,7 @@ TEFCAS(퍼포먼스CRM)의 회사소개·콘텐츠 사이트입니다. MAGMA(패
 | `npm run preflight` | Node/env/content 사전 점검 |
 | `npm run lint` | ESLint |
 | `npm run build` | 프로덕션 빌드 — 이 저장소의 기본 테스트 |
+| `npm test` | 단위 테스트 (`node --test`, Node 22.18 이상) |
 
 ## 시각 완성도 원칙
 
