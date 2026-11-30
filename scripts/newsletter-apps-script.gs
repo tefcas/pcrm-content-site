@@ -51,10 +51,9 @@ function doPost(e) {
 function getSheet_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sheet = ss.getSheetByName(SHEET_NAME);
-  if (!sheet) {
-    sheet = ss.insertSheet(SHEET_NAME);
-    sheet.appendRow(HEADER);
-  }
+  if (!sheet) sheet = ss.insertSheet(SHEET_NAME);
+  // 탭을 미리 빈 상태로 만들어 둔 경우에도 헤더를 넣습니다 (중복 검사는 2행부터).
+  if (sheet.getLastRow() === 0) sheet.appendRow(HEADER);
   return sheet;
 }
 

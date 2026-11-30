@@ -4,7 +4,7 @@ import fs from "node:fs";
 import vm from "node:vm";
 
 // scripts/newsletter-apps-script.gs 를 구글 서비스 가짜 객체 위에서 실행합니다 (실제 시트 검증은 README 절차로 별도).
-function loadAppsScript({ secret = "test-secret", lockOk = true } = {}) {
+function loadAppsScript({ secret = "test-secret", lockOk = true, existingEmptyTab = false } = {}) {
   const rows = [];
   const lock = { acquired: 0, released: 0 };
   const sheet = {
@@ -14,7 +14,7 @@ function loadAppsScript({ secret = "test-secret", lockOk = true } = {}) {
       getValues: () => rows.slice(row - 1, row - 1 + numRows).map((r) => [String(r[col - 1]).replace(/^'/, "")]),
     }),
   };
-  let created = false;
+  let created = existingEmptyTab;
   const ctx = {
     PropertiesService: { getScriptProperties: () => ({ getProperty: (k) => (k === "NEWSLETTER_SECRET" ? secret : null) }) },
     LockService: {
@@ -87,4 +87,12 @@ test("Apps Script: = + - @ 로 시작하는 값은 ' 를 붙여 저장한다 (�
   post(payload({ email: "=cmd@example.com", source: "+x" }));
   assert.equal(rows[1][1], "'=cmd@example.com");
   assert.equal(rows[1][2], "'+x");
+});
+
+test("이미 만든 빈 subscribers 탭: 헤더를 넣고 같은 이메일은 중복 처리", () => {
+  const { post, rows } = loadAppsScript({ existingEmptyTab: true });
+  assert.deepEqual(post(payload({ email: "test+nl1@example.com" })), { ok: true, duplicate: false });
+  assert.deepEqual(post(payload({ email: "test+nl1@example.com" })), { ok: true, duplicate: true });
+  assert.equal(rows.length, 2); // 헤더 1 + 데이터 1
+  assert.deepEqual(rows[0], ["consented_at", "email", "source", "consent_version", "received_at"]);
 });
