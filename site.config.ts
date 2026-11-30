@@ -9,6 +9,15 @@ export interface SiteConfig {
   cta: { enabled: boolean; label: string; href: string };
   /** 홈 히어로 배경. video 가 있으면 영상, 없으면(null) poster 이미지로 렌더됩니다. */
   hero: { video: string | null; poster: string };
+  /** 홈 뉴스레터 구독 섹션. enabled 가 false 면 렌더하지 않습니다. 문구는 가안 — copywriter 확정 전 */
+  newsletter: {
+    enabled: boolean;
+    title: string;
+    description: string;
+    consentText: string;
+    privacyHref: string | null;
+    successText: string;
+  };
 }
 
 export const siteConfig: SiteConfig = {
@@ -35,5 +44,16 @@ export const siteConfig: SiteConfig = {
     // null 로 두면 poster 이미지로 완전히 동작합니다.
     video: null,
     poster: "/images/tefcas-hero-poster.png",
+  },
+  newsletter: {
+    // 뉴스레터 구독 실습 슬롯. 구글 시트 Apps Script 웹훅을 연결한 뒤 true 로 바꿉니다 (README 참고).
+    // 문구는 가안입니다. 동의 문구를 바꾸면 src/lib/newsletter.ts 의 CONSENT_VERSION 도 올립니다.
+    enabled: false,
+    title: "퍼포먼스CRM 노트 받아보기",
+    description: "새 글과 리포트가 올라오면 이메일로 알려 드립니다.",
+    consentText:
+      "[필수] 뉴스레터 발송을 위해 이메일 주소를 수집·이용하는 데 동의합니다. 수신을 거부할 때까지 보관하며, 메일 하단 링크로 언제든 수신을 거부할 수 있습니다.",
+    privacyHref: null,
+    successText: "구독 신청을 받았습니다.",
   },
 };
