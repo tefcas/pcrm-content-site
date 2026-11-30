@@ -3,6 +3,7 @@ import SectionHeading from "@/components/SectionHeading";
 import PostCard from "@/components/PostCard";
 import ReportCard from "@/components/ReportCard";
 import ImageSlot from "@/components/ImageSlot";
+import NewsletterSection from "@/components/NewsletterSection";
 import { siteConfig } from "@config";
 import { getAll } from "@/lib/content";
 
@@ -87,6 +88,9 @@ export default function Home() {
           </div>
         )}
       </section>
+
+      {/* 뉴스레터 구독 (실습 슬롯 — site.config.ts newsletter.enabled) */}
+      <NewsletterSection />
     </>
   );
 }
