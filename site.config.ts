@@ -48,7 +48,7 @@ export const siteConfig: SiteConfig = {
   newsletter: {
     // 뉴스레터 구독 실습 슬롯. 구글 시트 Apps Script 웹훅을 연결한 뒤 true 로 바꿉니다 (README 참고).
     // 문구는 가안입니다. 동의 문구를 바꾸면 src/lib/newsletter.ts 의 CONSENT_VERSION 도 올립니다.
-    enabled: false,
+    enabled: true,
     title: "퍼포먼스CRM 노트 받아보기",
     description: "새 글과 리포트가 올라오면 이메일로 알려 드립니다.",
     consentText:
