@@ -198,6 +198,6 @@ Vercel 배포 환경에서는 `GITHUB_TOKEN`과 `GITHUB_REPO`가 설정되어 �
 | 리포트 대시보드가 안 보임 | `dashboardUrl`이 http(s) URL인지, allowlist에 막히지 않았는지 |
 | 발행 API 401 | Authorization 헤더와 `PUBLISH_API_KEY`가 같은지 |
 | 발행 API 500 (배포) | `GITHUB_TOKEN`·`GITHUB_REPO`가 Vercel에 설정됐는지 |
-| 구독 503 (배포) | `NEWSLETTER_WEBHOOK_URL`·`NEWSLETTER_WEBHOOK_SECRET`이 Vercel에 설정됐는지 |
+| 구독 503 | 배포: `NEWSLETTER_WEBHOOK_URL`·`NEWSLETTER_WEBHOOK_SECRET`이 Vercel에 설정됐는지. 로컬: `.env.local`에 두 줄이 모두 있는지(URL만 있으면 503), 넣은 뒤 dev 서버를 다시 시작했는지 |
 | 구독 502 | 시트 스크립트 속성 `NEWSLETTER_SECRET`이 같은 값인지, 웹앱 액세스 권한이 「모든 사용자」인지, 코드 수정 후 새 버전으로 다시 배포했는지 |
 | Google Fonts 오류 | 이 스타터는 외부 폰트 다운로드를 쓰지 않습니다. 이전 빌드 캐시가 의심되면 `.next`를 지우고 다시 빌드하세요. |
