@@ -183,7 +183,7 @@ TEFCAS는 구매를 재구매 여정의 시작으로 봅니다. 구매한 고객
 
 | 구간 | 지표 예시 | 정의 |
 | --- | --- | --- |
-| 연락처 확보 | 연락처 확보율 | 같은 기간 방문 사용자 가운데 연락처를 남긴 사용자의 비율. 공식 정의가 없는 지표라 이 글에서 정의했습니다. GA4에서는 연락처 제출을 `generate_lead` 이벤트로 기록합니다.[\[19\]](https://developers.google.com/analytics/devguides/collection/ga4/reference/events?client_type=gtag) |
+| 연락처 확보 | 연락처 확보율 | 같은 기간에 광고성 정보 수신에 동의한 신규 연락처 수를 랜딩페이지 순방문자 수로 나눈 비율. 업계 공통 정의가 없는 지표라 이 글에서 정의했습니다. GA4의 `generate_lead` 이벤트는 연락처 제출을 기록합니다.[\[19\]](https://developers.google.com/analytics/devguides/collection/ga4/reference/events?client_type=gtag) 이벤트 수만으로는 신규 여부와 수신 동의를 알 수 없으므로 확보율의 분자로 그대로 쓰지 않습니다. |
 | 재방문 | 재사용자, 코호트별 재방문 비율 | GA4는 이전에 방문한 적이 있는 사용자를 재사용자로 집계합니다. 코호트 탐색으로 재방문 비율도 볼 수 있습니다.[\[20\]](https://support.google.com/analytics/answer/9143382?hl=en)[\[21\]](https://support.google.com/analytics/answer/9670133?hl=en) |
 | 구매 | 구매 수, 신규·재구매 고객 구분 | GA4 `purchase` 이벤트의 `customer_type` 값으로 신규 고객과 재구매 고객을 나눕니다.[\[19\]](https://developers.google.com/analytics/devguides/collection/ga4/reference/events?client_type=gtag) |
 | 재구매 | 재구매율 | Shopify는 재구매율을 "재구매 고객 수 ÷ 주문 고객 수"로 정의합니다.[\[22\]](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/analytics-fields) GA4의 반복 구매자 지표와는 정의가 다르므로 어느 기준인지 밝혀 둡니다. |
